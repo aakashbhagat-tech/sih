@@ -229,8 +229,8 @@ def submit_problem(
     # 3. Auto-route university
     assigned_university = route_problem_to_university(ai_category, payload.district)
     
-    # 4. Algorithmic 1-10 Urgency score
-    urgency = calculate_urgency(payload.title, payload.description)
+    # 4. Urgency scoring (PyTorch model when available, keyword rules fallback)
+    urgency = calculate_urgency(payload.title, payload.description, ai_category)
     
     # 5. Geolocation defaults if missing
     lat, lng = payload.latitude, payload.longitude
