@@ -10,6 +10,9 @@ jobs:
   backend-tests:
     name: Backend Pytest & Schema Migration Suite
     runs-on: ubuntu-latest
+    env:
+      USE_SQLITE: "true"
+      PYTHONPATH: "."
 
     steps:
       - name: Checkout Code Repository
@@ -33,7 +36,7 @@ jobs:
       - name: Execute Pytest Suite (Offline & Fast Mocks)
         working-directory: ./backend
         run: |
-          pytest tests/ -v
+          python -m pytest tests/ -v
 
   frontend-build-and-test:
     name: Frontend Vitest & Vite Build Suite
