@@ -24,9 +24,10 @@ jobs:
           python-version: '3.11'
 
       - name: Install Backend Dependencies
+        working-directory: ./backend
         run: |
           python -m pip install --upgrade pip
-          pip install -r backend/requirements.txt pytest
+          pip install -r requirements.txt pytest
 
       - name: Verify Alembic Schema Migrations
         working-directory: ./backend
